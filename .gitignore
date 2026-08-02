@@ -1,0 +1,33 @@
+# ── Your private financial data. Never commit any of this. ────────────────────
+# The whole point of this repo is that it is shareable. Everything below is
+# yours alone: raw statements, payslips, your actual budget, your profile.
+budget/docs/*
+!budget/docs/.gitkeep
+!budget/docs/DOCS_LOG.md
+budget/statements/*
+!budget/statements/.gitkeep
+budget/analyses/*
+!budget/analyses/.gitkeep
+!budget/analyses/README.md
+dashboard/*
+!dashboard/.gitkeep
+
+# Your filled-in copies (the *.template.* and *.example.* files ARE committed)
+profile.md
+config.json
+budget/budget.csv
+budget/budget_lineitems.json
+budget/budget_baseline.json
+data/merchant_map.json
+*.xlsx
+*.xls
+
+# Secrets
+.secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/

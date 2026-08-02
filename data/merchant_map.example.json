@@ -1,0 +1,67 @@
+{
+  "_comment": "Copy to merchant_map.json and grow it. First match wins, so put specific rules above general ones. Matching is case-insensitive substring, not regex. These are common South African merchants; delete what you do not use and add what you do.",
+  "_how_to_use": "Run categorise.py, look at the uncategorised list it prints, add the recurring names here, re-run. Two or three months of this and the manual pile is nearly empty.",
+
+  "Food": [
+    "WOOLWORTHS", "WOOLIES", "CHECKERS", "SHOPRITE", "PICK N PAY", "PNP ",
+    "SPAR", "FOOD LOVERS", "MAKRO", "UBER EATS", "MR D FOOD", "MRD FOOD",
+    "KAUAI", "STARBUCKS", "VIDA E", "SEATTLE COFFEE", "NANDOS", "STEERS",
+    "KFC", "MCDONALDS", "ROMANS PIZZA", "DEBONAIRS"
+  ],
+  "Transport": [
+    "ENGEN", "SHELL", "BP ", "SASOL", "TOTAL ", "CALTEX", "ASTRON",
+    "UBER TRIP", "UBER *", "BOLT", "GAUTRAIN", "SANRAL", "E-TOLL",
+    "PARKING", "TYRE", "SUPA QUICK", "TIGER WHEEL"
+  ],
+  "Housing": [
+    "BOND", "HOME LOAN", "MORTGAGE", "LEVY", "LEVIES", "BODY CORPORATE",
+    "MUNICIPAL", "CITY OF", "RATES", "RENT"
+  ],
+  "Utilities": [
+    "ESKOM", "PREPAID ELEC", "ELECTRICITY", "WATER", "REFUSE"
+  ],
+  "Phone & Internet": [
+    "VODACOM", "MTN", "TELKOM", "CELL C", "RAIN", "AFRIHOST", "WEBAFRICA",
+    "COOL IDEAS", "VUMATEL", "OPENSERVE", "FIBRE"
+  ],
+  "Insurance": [
+    "OUTSURANCE", "SANTAM", "MIWAY", "KING PRICE", "DISCOVERY INSURE",
+    "HOLLARD", "OLD MUTUAL", "SANLAM", "LIBERTY", "MOMENTUM", "1LIFE",
+    "BRIGHTROCK", "PPS "
+  ],
+  "Medical": [
+    "DISCOVERY HEALTH", "MOMENTUM HEALTH", "BONITAS", "MEDIHELP", "GEMS",
+    "BESTMED", "FEDHEALTH", "PROFMED",
+    "PHARMACY", "CLICKS PHARM", "DIS-CHEM", "DISCHEM", "NETCARE",
+    "MEDICLINIC", "LIFE HEALTH", "PATHCARE", "LANCET", "AMPATH", "DR "
+  ],
+  "Retirement": [
+    "RETIREMENT ANNUITY", "PROVIDENT", "PENSION", "TFSA", "TAX FREE"
+  ],
+  "Savings": [
+    "SAVINGS", "NOTICE DEPOSIT", "FIXED DEPOSIT", "EASY EQUITIES",
+    "ETFSA", "SATRIX", "ALLAN GRAY", "CORONATION", "10X"
+  ],
+  "Debt": [
+    "LOAN REPAYMENT", "PERSONAL LOAN", "STUDENT LOAN", "VEHICLE FINANCE",
+    "WESBANK", "MFC ", "TOYOTA FINANCIAL"
+  ],
+  "Leisure": [
+    "NETFLIX", "SHOWMAX", "DISNEY", "SPOTIFY", "APPLE.COM/BILL", "YOUTUBE",
+    "AMAZON PRIME", "STEAM", "PLAYSTATION", "XBOX",
+    "VIRGIN ACTIVE", "PLANET FITNESS", "GYM", "RUN ", "PARKRUN",
+    "STER KINEKOR", "NU METRO", "COMPUTICKET", "TAKEALOT", "SUPERBALIST"
+  ],
+  "Personal care": [
+    "CLICKS", "SORBET", "BARBER", "SALON", "HAIR", "SPA "
+  ],
+  "Pets": [
+    "VET", "PETSHOP", "PET ", "ABSOLUTE PETS", "DOG", "CAT "
+  ],
+  "Giving": [
+    "TITHE", "TITHING", "CHURCH", "DONATION", "CHARITY", "NPO", "GIVENGAIN"
+  ],
+  "Other": [
+    "BANK CHARGE", "SERVICE FEE", "MONTHLY FEE", "CARD FEE", "ATM "
+  ]
+}

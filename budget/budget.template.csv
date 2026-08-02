@@ -1,0 +1,43 @@
+category,person,description,amount,discretionary,source,notes
+Housing,Me,Home loan / rent,0,no,bank,
+Housing,Me,Rates and taxes,0,no,bank,
+Housing,Me,Levies,0,no,bank,
+Housing,Me,Electricity,0,no,bank,
+Housing,Me,Water,0,no,bank,
+Housing,Me,Home maintenance,0,yes,bank,
+Food,Me,Groceries,0,no,bank,
+Food,Me,Eating out,0,yes,bank,The line that is almost always higher than people think
+Transport,Me,Vehicle finance,0,no,bank,
+Transport,Me,Fuel,0,no,bank,
+Transport,Me,Vehicle service and tyres,0,no,bank,Budget monthly even though it is spent in lumps
+Transport,Me,Ride hailing and parking,0,yes,bank,
+Insurance,Me,Car and household insurance,0,no,bank,
+Insurance,Me,Life cover,0,no,bank,
+Insurance,Me,Disability or income protection,0,no,bank,
+Insurance,Me,Group life,0,no,payslip,Deducted before you see it
+Medical,Me,Medical aid contribution,0,no,payslip,Usually payslip deducted
+Medical,Me,Gap cover,0,no,bank,
+Medical,Me,Out of pocket medical,0,no,bank,
+Debt,Me,Credit card repayment,0,no,bank,
+Debt,Me,Personal or student loan,0,no,bank,
+Savings,Me,Emergency fund,0,no,bank,
+Savings,Me,Short term savings,0,no,bank,
+Savings,Me,Long term savings,0,no,bank,Often the flex line that absorbs everything else
+Retirement,Me,Pension or provident fund,0,no,payslip,
+Retirement,Me,Retirement annuity,0,no,bank,
+Retirement,Me,Tax free savings account,0,no,bank,
+Utilities,Me,Refuse and sewerage,0,no,bank,
+Phone & Internet,Me,Mobile,0,no,bank,
+Phone & Internet,Me,Fibre or broadband,0,no,bank,
+Personal care,Me,Hair and grooming,0,yes,bank,
+Personal care,Me,Clothing,0,yes,bank,
+Leisure,Me,Streaming and subscriptions,0,yes,bank,List them individually or they hide
+Leisure,Me,Gym,0,yes,bank,
+Leisure,Me,Hobbies,0,yes,bank,
+Leisure,Me,Spending money,0,yes,bank,
+Leisure,Me,Holiday fund,0,yes,bank,
+Giving,Me,Tithing or donations,0,no,bank,
+Pets,Me,Food and vet,0,no,bank,
+Pets,Me,Pet insurance,0,no,bank,
+Tax,Me,Income tax,0,no,payslip,
+Other,Me,Bank charges,0,no,bank,

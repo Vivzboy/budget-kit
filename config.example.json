@@ -1,0 +1,66 @@
+{
+  "_comment": "Copy to config.json and edit. config.json is gitignored.",
+
+  "currency": "ZAR",
+  "currency_symbol": "R",
+  "locale": "en-ZA",
+
+  "household": {
+    "_comment": "Names used on budget lines. One entry per person whose money you track. Use whatever you call each other; it only has to match the 'person' column in budget.csv.",
+    "members": ["Me", "Partner"],
+    "_note_single": "Living alone? Just use [\"Me\"] and put Me on every line."
+  },
+
+  "targets": {
+    "_comment": "What good looks like, for you. The review is scored against these.",
+    "savings_and_investment_rate_pct": 20,
+    "housing_cost_max_pct_of_gross": 30,
+    "emergency_fund_months": 3
+  },
+
+  "categories": {
+    "_comment": "Your category list. Keep it short enough to be meaningful. Every budget line and every transaction lands in exactly one of these.",
+    "list": [
+      "Housing",
+      "Food",
+      "Transport",
+      "Insurance",
+      "Medical",
+      "Debt",
+      "Savings",
+      "Retirement",
+      "Utilities",
+      "Phone & Internet",
+      "Personal care",
+      "Leisure",
+      "Giving",
+      "Pets",
+      "Tax",
+      "Other"
+    ]
+  },
+
+  "statement_parsing": {
+    "_comment": "Which bank layout parse_statement.py should assume. See skills/statement-parsing/SKILL.md. 'balance_delta' works for most SA bank PDFs and is the safest default.",
+    "method": "balance_delta",
+    "date_formats": ["%Y-%m-%d", "%d/%m/%Y", "%d %b %Y"],
+    "exclude_from_spend": [
+      "_comment: substrings that mean 'this is not spending'. Transfers between your own accounts and credit-card repayments are counted on the account where the spend actually happened, so counting them again here would double up.",
+      "TRANSFER TO",
+      "TRANSFER FROM",
+      "PAYMENT RECEIVED",
+      "CARD PAYMENT THANK YOU",
+      "SALARY"
+    ]
+  },
+
+  "home_loan": {
+    "_comment": "Optional. Fill in if you have a bond and want the modelling. Rate is usually quoted relative to prime, e.g. prime minus 0.5.",
+    "enabled": false,
+    "balance": 0,
+    "annual_rate_pct": 0,
+    "rate_note": "e.g. 'prime - 0.5' — re-check prime before every calculation",
+    "monthly_installment": 0,
+    "original_term_months": 240
+  }
+}
