@@ -16,6 +16,7 @@ dashboard/*
 profile.md
 config.json
 budget/budget.csv
+budget/budget.xlsx
 budget/budget_lineitems.json
 budget/budget_baseline.json
 data/merchant_map.json

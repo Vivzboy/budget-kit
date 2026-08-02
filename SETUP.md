@@ -53,9 +53,32 @@ The parts worth thinking about:
   forty you do not maintain.
 - **`home_loan`** — set `enabled: true` and fill in if you have a bond.
 
-## 4. Fill in budget/budget.csv
+## 4. Fill in your budget
 
 This is the real work and it is worth doing carefully. One row per line item.
+
+**Two ways to keep it, pick one.** They produce the same model, so this is
+purely about where you would rather type.
+
+*CSV* (`budget/budget.csv`), which you already copied. Opens in Excel, Numbers or
+Sheets, and diffs cleanly in git so you can see exactly what changed month to
+month.
+
+*Excel* (`budget/budget.xlsx`), if you would rather have a real workbook:
+
+```bash
+pip install openpyxl
+python3 scripts/make_budget_xlsx.py
+```
+
+That builds a two-sheet workbook. **Budget** is the same columns as the CSV, with
+dropdowns on the two that matter so you cannot typo them. **Summary** has live
+formulas: totals per category, the bank versus payslip split, discretionary
+share, and each category as a percentage of income once you enter your gross in
+`Summary!B4`. Edit, save, and `build_budget.py` reads the .xlsx directly. If both
+files exist the .xlsx wins.
+
+The columns, either way:
 
 | Column | What it means |
 |---|---|

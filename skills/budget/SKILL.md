@@ -20,7 +20,7 @@ triggers:
 ## The loop
 
 ```bash
-python3 scripts/build_budget.py                     # budget.csv -> JSON, once per budget change
+python3 scripts/build_budget.py                     # budget.csv or .xlsx -> JSON, once per budget change
 python3 scripts/parse_statement.py budget/docs/statement.pdf budget/statements/txns.json
 python3 scripts/categorise.py budget/statements/txns.json budget/statements/txns_cat.json
 python3 scripts/budget_compare.py budget/statements/txns_cat.json --json /tmp/cmp.json
@@ -29,6 +29,26 @@ python3 scripts/make_dashboard.py /tmp/cmp.json dashboard/review.html
 
 Then write `budget/analyses/YYYY-MM.md` and update `profile.md` with anything
 learned.
+
+## Where the expecteds model lives
+
+`scripts/build_budget.py` is the model. It reads the owner's budget from either
+`budget/budget.xlsx` or `budget/budget.csv` and writes two files everything else
+consumes:
+
+- `budget_lineitems.json` — every line, with category, person, amount,
+  discretionary flag and source
+- `budget_baseline.json` — the derived totals, including
+  `bank_expected_by_category`, which is the one the comparison actually uses
+
+Re-run it whenever the budget changes. Nothing downstream reads the spreadsheet
+directly, so a stale JSON silently compares against last month's plan.
+
+**Excel gotcha:** if a cell in the Budget sheet contains a formula rather than a
+number, and the workbook has never been opened and saved in Excel, the reader
+gets `None` because there is no cached value. Either type plain numbers in the
+Budget sheet, or open and save the file once in Excel before building. Formulas
+on the Summary sheet are fine; nothing reads them.
 
 ---
 

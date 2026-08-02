@@ -29,6 +29,8 @@ but nothing except the tax skill is country-specific.
 - **Scores you against your own principles**, not generic advice. You write down
   what you care about once, and every review is judged against that.
 - **Draws it.** Generates a standalone HTML dashboard you can open in a browser.
+- **Lets you keep the budget wherever you think.** A real Excel workbook with live
+  summary formulas, or a CSV that diffs cleanly in git. Both feed the same model.
 
 ## What it deliberately does not do
 
@@ -69,11 +71,13 @@ config.example.json          ← currency, savings target, category list, househ
 profile.template.md          ← your financial profile and principles (the agent's memory)
 budget/
   budget.template.csv        ← one row per budget line, the input you actually maintain
+  budget.xlsx                ← optional Excel version, generated, if you prefer a spreadsheet
   docs/                      ← drop statements and payslips here (gitignored)
   statements/                ← parsed transactions land here (gitignored)
   analyses/                  ← monthly write-ups (gitignored)
 scripts/
-  build_budget.py            ← budget.csv → the JSON the tools consume
+  build_budget.py            ← your budget (.csv or .xlsx) → the JSON the tools consume
+  make_budget_xlsx.py        ← generate the Excel workbook, with live summary formulas
   parse_statement.py         ← statement PDF → signed transactions
   categorise.py              ← transactions → categories, using a merchant map you grow
   budget_compare.py          ← the actual-versus-expected engine
