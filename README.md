@@ -7,11 +7,23 @@ where you said it would go, in plain language, with the awkward bits included.
 It is built for South Africa (rands, SARS tax tables, prime-linked home loans)
 but nothing except the tax skill is country-specific.
 
-> This is the **workspace**, not the agent. The brain, the browser, the file
-> tools and the scheduling come from
-> [loopling](https://github.com/Vivzboy/loopling), the reusable agent runtime.
-> Clone loopling and this repo, then point your loopling here. It also works
-> fine with Claude Code opened directly in this folder.
+## You need two repos
+
+This one is the **workspace**: the budget model, the scripts, and the knowledge
+of how to do the analysis properly. It has no brain of its own.
+
+The brain comes from **[loopling](https://github.com/Vivzboy/loopling)**, a
+reusable agent runtime that supplies memory, scheduling, browser automation,
+research and a Telegram channel so you can ask it things from your phone.
+
+```bash
+git clone https://github.com/Vivzboy/loopling.git    ~/agent-apps/loopling
+git clone https://github.com/Vivzboy/budget-kit.git  ~/agent-apps/budget-kit
+```
+
+Point your loopling at this folder and it becomes your finance brain. It also
+works with Claude Code opened directly in here, without loopling, if you only
+want the monthly review and not an always-on agent.
 
 ---
 
@@ -32,6 +44,59 @@ but nothing except the tax skill is country-specific.
 - **Lets you keep the budget wherever you think.** A real Excel workbook with live
   summary formulas, or a CSV that diffs cleanly in git. Both feed the same model.
 
+## You do not have to fill in the templates by hand
+
+The files in here are a starting shape, not a form to complete. The faster route
+is to hand your agent everything you have and let it build them for you.
+
+Open the folder with your agent and say something like:
+
+```
+You're operating in the budget-kit workspace. Read AGENT.md.
+I'm setting up for the first time. Here's everything I've got.
+```
+
+Then dump it. Whatever exists, in whatever state:
+
+- The budget spreadsheet you already keep, however messy, in any format
+- Bank statements and payslips, dropped into `budget/docs/`
+- Policy schedules, loan statements, retirement fund statements
+- What you are actually trying to do with your money, in your own words. Paying
+  off the car, buying a place, stopping the feeling that it evaporates by the
+  20th, retiring before you are too tired to enjoy it
+- What you already suspect is wrong, even if you cannot prove it
+
+The agent turns that into `profile.md`, a populated budget, and a merchant map
+that already knows your shops. If something is missing it asks rather than
+inventing a number.
+
+If you would rather be interviewed than write, say so and it will ask you the
+questions instead.
+
+## It gets more useful the longer you run it
+
+The first month is the worst one. The merchant map has never seen your shops, so
+the categoriser hands back a pile it cannot place, and the analysis is thinner
+than it will be. That is expected, not a fault.
+
+What changes with use:
+
+- **The merchant map learns your life.** Two or three months and the manual pile
+  is nearly empty.
+- **`profile.md` accumulates.** Every review writes back what it learned, so the
+  agent stops asking you things you have already told it.
+- **Trends appear.** A single month cannot show drift. Three can, and drift is
+  where money actually leaks: the category that creeps up 6% a month until it is
+  double, invisible in any one statement.
+- **The advice narrows.** Early reviews state the obvious because that is all
+  the data supports. Later ones know your patterns, your principles and what you
+  have already decided not to do.
+
+Reshape it as you go. Change the categories, rewrite the skills, replace the
+dashboard, add scripts for whatever you care about that nobody else would. It is
+MIT and it is yours the moment you clone it. The version you are running in a
+year should not look much like this one.
+
 ## What it deliberately does not do
 
 - Connect to your bank. You hand it files. Nothing of yours leaves your machine
@@ -45,22 +110,20 @@ but nothing except the tax skill is country-specific.
 ## Quick start
 
 ```bash
-git clone https://github.com/Vivzboy/loopling.git    ~/agent-apps/loopling
-git clone https://github.com/Vivzboy/budget-kit.git  ~/agent-apps/budget-kit
 cd ~/agent-apps/budget-kit
 cp config.example.json config.json
-cp profile.template.md profile.md
-cp budget/budget.template.csv budget/budget.csv
+python3 -m venv .venv && ./.venv/bin/pip install pdfplumber
 ```
 
-Then fill in `profile.md` and `budget/budget.csv`, drop statements into
-`budget/docs/`, and tell your agent:
+Drop your statements into `budget/docs/`, then tell your agent:
 
 ```
-You're operating in the budget-kit workspace. Read AGENT.md and run this month's review.
+You're operating in the budget-kit workspace. Read AGENT.md.
+I'm setting up for the first time. Here's everything I've got.
 ```
 
-Full walkthrough, including what to put in each file: **[SETUP.md](SETUP.md)**.
+It builds the rest with you. Prefer to set it up by hand? Full walkthrough in
+**[SETUP.md](SETUP.md)**.
 
 ## What is in here
 

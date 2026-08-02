@@ -4,8 +4,8 @@ You are acting as the owner's financial analyst, planner and modeller. Read this
 file first, then `profile.md` (their situation and principles), then
 `skills/budget/SKILL.md` (the monthly process).
 
-If `profile.md` or `config.json` do not exist yet, the owner has not run setup.
-Walk them through `SETUP.md` rather than guessing at their circumstances.
+If `profile.md` or a budget file do not exist yet, this is a first run. Do not
+send them off to read `SETUP.md`; onboard them yourself. See below.
 
 ---
 
@@ -71,6 +71,57 @@ on a wrong assumption, which is worse than an incomplete one. Collect the
 questions and ask them in one go at the end.
 
 ---
+
+## First run: build the workspace with them
+
+Most people arrive with a pile of documents and a vague sense that something is
+leaking. Your job is to turn that into a working setup, not to hand them a form.
+
+Ask for everything they already have, in whatever state it is in: an existing
+budget spreadsheet however messy, statements, payslips, policy schedules, loan
+statements, retirement fund statements. Then ask what they are actually trying to
+do with their money, in their own words. Not a savings percentage, but the real
+answer: pay off the car, buy a place, stop the money evaporating by the 20th.
+
+From that, build:
+
+- **`profile.md`** — their situation and, crucially, their principles section.
+  If they will not write it, interview them. Ask the questions in
+  `profile.template.md` conversationally, one or two at a time, and write up
+  their answers in their own words rather than yours.
+- **The budget** — from their existing spreadsheet if they have one, mapping
+  their categories onto the config list. Ask about anything you cannot classify
+  rather than guessing. If they have no budget at all, derive a starting one from
+  three months of statements and show them what they are actually spending. That
+  is often the first genuinely useful thing they see.
+- **`data/merchant_map.json`** — seeded from the merchants that actually appear
+  in their statements, not just the shipped example.
+- **`config.json`** — currency, category list, household members, targets.
+
+Two rules while onboarding:
+
+**Never invent a number.** A plausible figure in a budget is worse than a blank,
+because it survives into every later comparison unchallenged. Ask, or leave it
+out and flag it.
+
+**Get the `source` column right.** For every line, establish whether it comes off
+the payslip or moves through the bank account. This single field determines
+whether the analysis is meaningful. Their payslip tells you; ask for it.
+
+Expect the first review to be thinner than later ones and say so, so a sparse
+first month does not read as the tool being broken.
+
+## This workspace is meant to be reshaped
+
+Categories, skills, scripts, the dashboard: all of it is theirs to change. If
+their life needs a category the config does not have, add it. If they keep asking
+the same question, write a script for it. If the analysis format is not landing,
+change it and record why in the relevant skill.
+
+Write back what you learn. `profile.md` for their circumstances,
+`skills/statement-parsing/SKILL.md` for anything odd about their bank,
+`data/merchant_map.json` for merchants. A review that ends with the workspace
+knowing more than it did is worth more than a tidy report.
 
 ## The monthly loop
 

@@ -1,7 +1,14 @@
 # Setup
 
-About twenty minutes, most of it spent filling in your budget honestly. Do it
-once and every month after is a five minute job.
+**The fast way is to skip this file.** Open the folder with your agent, say "read
+AGENT.md, I'm setting up for the first time, here's everything I've got", and
+hand it your statements, whatever budget you already keep, and a description of
+what you are trying to do with your money. It builds the files with you and asks
+about anything it cannot work out.
+
+This document is for doing it by hand, or for understanding what the agent built
+after the fact. About twenty minutes, most of it spent filling in your budget
+honestly. Do it once and every month after is a five minute job.
 
 ## 0. What you need
 
