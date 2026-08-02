@@ -19,7 +19,7 @@ unusual month. Three shows the pattern.
 ## 1. Clone and create your working copies
 
 ```bash
-git clone <this-repo> ~/agent-apps/budget-kit
+git clone https://github.com/Vivzboy/budget-kit.git ~/agent-apps/budget-kit
 cd ~/agent-apps/budget-kit
 
 cp config.example.json          config.json

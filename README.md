@@ -46,7 +46,7 @@ but nothing except the tax skill is country-specific.
 
 ```bash
 git clone https://github.com/Vivzboy/loopling.git    ~/agent-apps/loopling
-git clone <this-repo>                                ~/agent-apps/budget-kit
+git clone https://github.com/Vivzboy/budget-kit.git  ~/agent-apps/budget-kit
 cd ~/agent-apps/budget-kit
 cp config.example.json config.json
 cp profile.template.md profile.md
